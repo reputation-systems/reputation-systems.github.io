@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opinions - Reputation Systems</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="index.html">Reputation Systems</a><a href="index.html">Home</a><a href="opinions.html" aria-current="page">Opinions</a><a href="descriptors.html">Descriptors</a><a href="types.html">Types</a><a href="ergo.html">Ergo</a></nav></header>
+<main>
+
+<h1>Opinions</h1>
+<p>This page describes the general model. Nothing here depends on a ledger.</p>
+
+<h2>The five parts of an opinion</h2>
+<p>An opinion is the message <code>ReputationOpinion</code> of <code>celaut.proto</code>. It has five parts.</p>
+<table>
+<tr><th>Part</th><th>Form</th><th>Meaning</th></tr>
+<tr><td><code>type</code></td><td>a descriptor</td><td>The kind of thing that the opinion is about. The formal of the type gives the form of the other parts.</td></tr>
+<tr><td><code>object</code></td><td>bytes</td><td>The thing that the opinion is about. Two objects are the same only if their bytes are equal.</td></tr>
+<tr><td><code>amount</code></td><td>integer</td><td>How much of its reputation the publisher puts on the opinion. A type can give another meaning.</td></tr>
+<tr><td><code>positive</code></td><td>true or false</td><td>True is an opinion for the object. False is an opinion against it.</td></tr>
+<tr><td><code>content</code></td><td>bytes</td><td>Data of the opinion. The formal of the type gives its form. It can be empty.</td></tr>
+</table>
+<p>The object is always bytes. One object has one form, on a ledger and off it. A text form, such as base 16, is only for a person.</p>
+
+<h2>The proof</h2>
+<p>A reputation proof is the set of opinions of one publisher. The publisher owns the proof. Other parties read the proof and weigh each opinion.</p>
+<p>A proof can be off-chain or on a ledger.</p>
+<ul>
+<li><strong>Off-chain.</strong> A node signs a <code>ReputationProof</code> with its identity key. The id of the proof is the peer id of the node. A receiver keeps only the newest proof of each publisher.</li>
+<li><strong>On a ledger.</strong> The protocol of the ledger says how the opinions go in the boxes of the ledger. The owner of the proof is a key of that ledger.</li>
+</ul>
+<p>Nothing joins the off-chain proof of a node to a proof on a ledger. A reader weighs each proof by what its own ledger shows.</p>
+
+<h2>What does not depend on a ledger</h2>
+<p>The type, the object and the content are the same everywhere. A type is valid in an opinion that a node signs and in an opinion on any ledger.</p>
+<p>The protocol of each ledger decides only two things:</p>
+<ul>
+<li>how a box marks the type of its opinion;</li>
+<li>how a box tells if it holds the content, or the digest of the content.</li>
+</ul>
+<p>The publisher selects the mode for each box. The type never changes because of a ledger or a mode.</p>
+
+<h2>What a reader does with a type</h2>
+<p>A reader uses only the types that it knows. It keeps the other opinions and does not use them. A node does not need to know the types of a registry of objectives, for example.</p>
+<p>Each type can say what a reader refuses, and how it follows the object. This is the line <code>reader</code> of the formal.</p>
+
+<h2>The id of an opinion</h2>
+<p>An opinion has no id by default. A type gives its opinions an id with the line <code>id</code> of its formal. The value of the line is the concept <code>opinion-id</code>.</p>
+<ul>
+<li>The id is the blake2b-256 digest of the bytes of <code>content</code>. It has 32 bytes.</li>
+<li>The content of such a type holds the object. So one id gives one object with one content.</li>
+<li>The amount, the polarity and the lock are not in the id.</li>
+</ul>
+<p>Two opinions of one type with the same id say the same thing about the same object. A reader adds their amounts. If their polarities are opposite, they are a dispute about one claim.</p>
+<div class="note">The id of a box is not a good reference. On Ergo, anyone can add ERG to a box, and then the box has a new id. A box id is also a value of one ledger.</div>
+
+<h2>How an opinion refers to another thing</h2>
+<p>The line <code>object</code> of a type says what the object is. Three forms exist.</p>
+<ol>
+<li><strong>A digest.</strong> The object is the digest of bytes that are outside the opinion. Example: the digest of a file, or of a serialized service.</li>
+<li><strong>An opinion id.</strong> The object is the id of another opinion. This makes chains and trees. The type names the types of the opinions that it accepts.</li>
+<li><strong>A proof id.</strong> The object names a reputation proof. This is the concept <code>reputation-proof-id</code>.</li>
+</ol>
+<p>The id of a proof depends on the protocol of the proof. For a signed proof it is the peer id. For a proof on Ergo it is the id of the proof token. An opinion names a proof of the same protocol as the proof that holds the opinion. So the bytes have one meaning.</p>
+<p>See <a href="types.html">Types</a> for the real types and their references.</p>
+
+</main>
+<footer>Reputation Systems. The source of this site is in <a href="https://github.com/reputation-systems/reputation-systems.github.io">reputation-systems.github.io</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descriptors - Reputation Systems</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="index.html">Reputation Systems</a><a href="index.html">Home</a><a href="opinions.html">Opinions</a><a href="descriptors.html" aria-current="page">Descriptors</a><a href="types.html">Types</a><a href="ergo.html">Ergo</a></nav></header>
+<main>
+
+<h1>Descriptors</h1>
+<p>A descriptor defines one thing. An opinion type is a descriptor. A ledger protocol, a resource and a schema are descriptors too. The contract, <code>celaut.proto</code>, defines mechanisms only. A new thing is a new descriptor, never a change to the contract.</p>
+
+<h2>The three parts</h2>
+<p>A descriptor file has three parts, in this order.</p>
+<table>
+<tr><th>Part</th><th>For</th><th>In the identity?</th></tr>
+<tr><td><code>tags</code></td><td>A reader. They are names. The first tag is the name.</td><td>No</td></tr>
+<tr><td><code>prose</code></td><td>An implementer. It is text with context and examples.</td><td>No</td></tr>
+<tr><td><code>formal</code></td><td>The nodes. They compare its bytes.</td><td>Yes</td></tr>
+</table>
+<p>The file starts with the line <code>tags:</code>. Then comes the prose. The line <code>=== formal</code> starts the formal. The formal goes to the end of the file.</p>
+
+<h2>Identity</h2>
+<p>Two descriptors are the same only if their formals have the same bytes. A change to the tags or to the prose does not change the identity. A change to one byte of the formal makes a new descriptor.</p>
+<p>The id of a descriptor is <code>&lt;type&gt;:&lt;digest&gt;</code>.</p>
+<ul>
+<li>The <em>digest</em> is the hash of the bytes of the formal.</li>
+<li>The <em>type</em> names the hash. It is the digest of the empty input, in base 16. A formal never names a hash by a name such as "SHA-256".</li>
+</ul>
+<p>The hash blake2b-256 has the type <code>0e5751c0...e3a8</code>. All the ids of the applications use it.</p>
+<p>A published formal never changes. A new meaning, a new version or a fix is a new file with a new formal.</p>
+
+<h2>The formal</h2>
+<p>The formal is lines of <code>key=value</code>.</p>
+<ul>
+<li>Each key has one line.</li>
+<li>The lines are sorted by the bytes of the key.</li>
+<li>No space is around <code>=</code>.</li>
+<li>Two keys are always necessary: <code>class</code> and <code>name</code>.</li>
+</ul>
+<p>The key <code>class</code> holds the id of the class descriptor. The class says which keys the descriptor can have. The key <code>name</code> is a short name that is unique in its class. Without it, two descriptors with the same other keys are one formal.</p>
+<p>A formal that is about another descriptor names it by its id. It never uses a name. If the other formal changes, the first formal changes too.</p>
+
+<h2>The class opinion-type</h2>
+<p>An opinion type is a descriptor of the class <code>opinion-type</code>. The class gives these keys.</p>
+<table>
+<tr><th>Key</th><th>Necessary?</th><th>Meaning</th></tr>
+<tr><td><code>name</code></td><td>yes</td><td>The short name of the type.</td></tr>
+<tr><td><code>object</code></td><td>yes</td><td>The bytes that the object holds, in one form, on a ledger and off it.</td></tr>
+<tr><td><code>about</code></td><td>yes</td><td>What the opinion says about the object.</td></tr>
+<tr><td><code>content</code></td><td>no</td><td>The full form of the content. Without it, the content is empty.</td></tr>
+<tr><td><code>positive</code></td><td>no</td><td>The values of the polarity. Default: true is for, false is against.</td></tr>
+<tr><td><code>amount</code></td><td>no</td><td>The meaning of the amount. Default: the weight of the publisher.</td></tr>
+<tr><td><code>id</code></td><td>no</td><td>A concept that gives an id to each opinion of the type. Example: <code>opinion-id</code>.</td></tr>
+<tr><td><code>reader</code></td><td>no</td><td>What a reader refuses or does not use, and how it follows the object.</td></tr>
+</table>
+
+<h2>An example</h2>
+<p>This is the type <code>unavailable-source</code> of the source application. The values of <code>class</code> and some terms are shortened.</p>
+<pre><code>tags: unavailable-source, unavailable link, dead link
+
+An opinion that a URI does not give bytes now. The object is the URI,
+as UTF-8 text. The content is empty.
+
+=== formal
+about=the URI of the object gives no bytes now
+class=0e5751c0...:2fa35594...        (the class opinion-type)
+content=empty
+name=unavailable-source
+object=the bytes of a URI, in UTF-8, with no other byte
+positive=always false
+reader=a reader counts the opinions of this type and their times
+</code></pre>
+
+<h2>How a descriptor reaches a reader</h2>
+<ul>
+<li><strong>Off-chain.</strong> The opinion holds the full descriptor in <code>type</code>. The bibliography of the signed message holds the descriptors that the formal names.</li>
+<li><strong>On a ledger.</strong> The box holds a mark, not a descriptor. On Ergo, the mark is the digest of the formal (register R4). A reader maps the mark to a type with the formals that it knows. See <a href="ergo.html">Ergo</a>.</li>
+</ul>
+<p>Any type can go on a ledger with no deployment. A reader that does not know the formal does not use the opinion.</p>
+
+<h2>Where the files are</h2>
+<ul>
+<li>The contract descriptors and the rules to write them: <code>contract/descriptors/</code> in <a href="https://github.com/celaut-project/nodo">nodo</a>. The file <code>REASON.md</code> has the rules.</li>
+<li>The types of each application: <code>src/lib/descriptors/</code> in its repository, and <code>descriptors/opinion_types/</code> in the registry.</li>
+</ul>
+
+</main>
+<footer>Reputation Systems. The source of this site is in <a href="https://github.com/reputation-systems/reputation-systems.github.io">reputation-systems.github.io</a>.</footer>
+</body>
+</html>

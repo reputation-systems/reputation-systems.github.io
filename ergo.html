@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ergo - Reputation Systems</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="index.html">Reputation Systems</a><a href="index.html">Home</a><a href="opinions.html">Opinions</a><a href="descriptors.html">Descriptors</a><a href="types.html">Types</a><a href="ergo.html" aria-current="page">Ergo</a></nav></header>
+<main>
+
+<h1>Ergo</h1>
+<p>Ergo is the first ledger with a reputation protocol. The library <a href="https://github.com/reputation-systems/sigma-reputation-system">sigma-reputation-system</a> implements it. This page shows how the general model maps to the boxes of Ergo.</p>
+
+<h2>The proof token</h2>
+<p>A proof on Ergo is a token. Each box that holds the proof token as its first token is one opinion. The amount of the token in the box is the weight of the opinion.</p>
+<p>The contract is the descriptor <code>ergo-reputation-proof</code>. It is a descriptor of the class <code>reputation-protocol</code>. The class says what a protocol must give for a ledger:</p>
+<ul>
+<li>the id of the ledger;</li>
+<li>the layout of a proof in boxes;</li>
+<li>how a box marks its opinion type;</li>
+<li>how a box tells if it holds the content or its digest.</li>
+</ul>
+<p>The class gives no layout. Each ledger has its own descriptor with its own layout.</p>
+
+<h2>The registers</h2>
+<table>
+<tr><th>Register</th><th>Form</th><th>Part of the opinion</th></tr>
+<tr><td><code>R4</code></td><td><code>Coll[Byte]</code>, 32 bytes</td><td><strong>type.</strong> The blake2b-256 digest of the formal of the type. The box holds no hash type.</td></tr>
+<tr><td><code>R5</code></td><td><code>Coll[Byte]</code></td><td><strong>object.</strong> The bytes of the object, as the type gives them, with no change.</td></tr>
+<tr><td><code>R6</code></td><td><code>(Boolean, Boolean)</code></td><td>The pair <code>(locked, id)</code>. <code>locked</code> is true for a locked box. <code>id</code> is true if R9 is the digest of the content.</td></tr>
+<tr><td><code>R7</code></td><td><code>Coll[Byte]</code></td><td>The owner of the proof: the <code>propositionBytes</code> (<code>0008cd</code> then the public key).</td></tr>
+<tr><td><code>R8</code></td><td><code>Boolean</code></td><td><strong>positive.</strong> True is for the object.</td></tr>
+<tr><td><code>R9</code></td><td><code>Coll[Byte]</code></td><td><strong>content.</strong> The content with no change (mode inline), or its digest (mode id).</td></tr>
+</table>
+<p>The <strong>amount</strong> is not in a register. It is the amount of the proof token in the box.</p>
+
+<h2>Type and object</h2>
+<p>R4 is the digest of the formal. A reader maps R4 to a type with the formals that it knows. It does not use a box whose R4 it cannot map. A change to the formal gives another R4.</p>
+<p>R5 holds the object as the type defines it. A reader finds the boxes of an object by these bytes. For the types of a node, R5 is the identity public key of the node. For <code>plain-text</code>, R5 is the UTF-8 text.</p>
+<div class="note">R5 has no tag of type. Two objects of different types can have the same bytes. Always read R5 together with R4.</div>
+
+<h2>Modes of the content</h2>
+<p>R6 tells the mode of R9.</p>
+<ul>
+<li><strong>inline.</strong> R9 is the content. An empty content is always inline.</li>
+<li><strong>id.</strong> R9 is the digest of the content. The reader gets the bytes by their id from a source of files, for example a <code>file-source</code> opinion. It accepts them only if their digest is the id.</li>
+</ul>
+<p>The publisher selects the mode for each box. A content that is too large for a box goes in mode id. If a reader cannot get the content, the object, the amount and the polarity still count.</p>
+
+<h2>Locked boxes</h2>
+<p>The owner of a proof can spend its boxes. The first Boolean of R6 changes this. If a box is locked, the owner cannot unlock it, cannot change its mode and cannot change the polarity. The forum application locks its boxes, so an author cannot change a comment after publishing it. The source application does not lock its boxes, because the owner can make a source again with another link.</p>
+<p>Anyone can add ERG to a box of a proof. The box then has a new box id. This is why opinions refer to each other by the opinion id, and not by the box id.</p>
+
+<h2>The reserve box</h2>
+<p>If R5 is the id of the proof token itself, the box is a reserve box. Its token amount is the weight that the owner did not give to an opinion yet. The box is not the weight of an opinion. Its registers can hold an opinion of the proof about itself, for example its description.</p>
+
+<h2>The same type on and off the ledger</h2>
+<table>
+<tr><th>Part</th><th>Off-chain (signed by a node)</th><th>On Ergo</th></tr>
+<tr><td>type</td><td>The full descriptor</td><td>R4, the digest of its formal</td></tr>
+<tr><td>object</td><td><code>ReputationOpinion.object</code></td><td>R5</td></tr>
+<tr><td>amount</td><td><code>ReputationOpinion.amount</code></td><td>The token amount in the box</td></tr>
+<tr><td>positive</td><td><code>ReputationOpinion.positive</code></td><td>R8</td></tr>
+<tr><td>content</td><td><code>ReputationOpinion.content</code></td><td>R9, in mode inline or id</td></tr>
+<tr><td>proof id</td><td>The peer id of the node</td><td>The id of the proof token</td></tr>
+<tr><td>owner</td><td>The identity key of the node</td><td>R7</td></tr>
+</table>
+
+<h2>Known limits</h2>
+<ul>
+<li>nodo knows four types on Ergo: <code>celaut-node</code>, <code>celaut-node-fault</code>, <code>celaut-node-locator</code> and <code>plain-text</code>. A box with another R4 is of an unknown type, and nodo skips it. The registry and the other applications know their own types.</li>
+<li>nodo writes no <code>celaut-node-fault</code> box on Ergo now. The content needs the mode id, and nodo cannot yet publish a file by its digest. The faults stay in the off-chain proof.</li>
+<li>The web application encodes some objects in a way that can give two objects the same R5. The protocol says that R5 holds the bytes of the object, with no change. This is an open issue.</li>
+</ul>
+
+<h2>Other ledgers</h2>
+<p>The library has the name <code>sigma-reputation-system</code> because it is the library for Ergo, which uses Sigma protocols. The name leaves room for libraries on other ledgers. A protocol for Bitcoin or Ethereum is a new descriptor of the class <code>reputation-protocol</code>, with its own library. The opinion types do not change.</p>
+
+</main>
+<footer>Reputation Systems. The source of this site is in <a href="https://github.com/reputation-systems/reputation-systems.github.io">reputation-systems.github.io</a>.</footer>
+</body>
+</html>

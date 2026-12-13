@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home - Reputation Systems</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="index.html">Reputation Systems</a><a href="index.html" aria-current="page">Home</a><a href="opinions.html">Opinions</a><a href="descriptors.html">Descriptors</a><a href="types.html">Types</a><a href="ergo.html">Ergo</a></nav></header>
+<main>
+
+<h1>Reputation Systems</h1>
+<p>A reputation system lets a party say what it thinks about a thing. Other parties read these opinions and weigh them. This site explains the model, and how it works on Ergo.</p>
+
+<p>The model has two levels.</p>
+<ul>
+<li><strong>The general level.</strong> An opinion has a type, an object, an amount, a polarity and a content. This level does not depend on a ledger. See <a href="opinions.html">Opinions</a>.</li>
+<li><strong>The ledger level.</strong> A ledger protocol says how a proof puts its opinions in the boxes of that ledger. <a href="ergo.html">Ergo</a> is the first protocol. The library <a href="https://github.com/reputation-systems/sigma-reputation-system">sigma-reputation-system</a> implements it.</li>
+</ul>
+
+<p>Descriptors define the types. A descriptor is a file with tags, prose and a formal. Two nodes compare descriptors by the bytes of the formal. See <a href="descriptors.html">Descriptors</a>.</p>
+
+<h2>Read in this order</h2>
+<ol>
+<li><a href="opinions.html">Opinions</a>: the five parts of an opinion, the proof, and the id of an opinion.</li>
+<li><a href="descriptors.html">Descriptors</a>: how a type is defined, and how a descriptor gets its id.</li>
+<li><a href="types.html">Types</a>: the types that the applications use, and how they refer to each other.</li>
+<li><a href="ergo.html">Ergo</a>: how the registers R4 to R9 of a box hold an opinion.</li>
+</ol>
+
+<h2>The repositories</h2>
+<table>
+<tr><th>Repository</th><th>What it is</th></tr>
+<tr><td><a href="https://github.com/reputation-systems/sigma-reputation-system">sigma-reputation-system</a></td><td>The library for Ergo (Sigma). It was called <code>reputation-system</code>. The name leaves room for libraries on other ledgers, such as Bitcoin or Ethereum.</td></tr>
+<tr><td><a href="https://github.com/reputation-systems/forum-application">forum-application</a></td><td>A forum. A comment is an opinion.</td></tr>
+<tr><td><a href="https://github.com/reputation-systems/source-application">source-application</a></td><td>Places where people get a file by its hash.</td></tr>
+<tr><td><a href="https://github.com/celaut-project/registry">registry</a></td><td>Objectives, benchmarks and results of services.</td></tr>
+<tr><td><a href="https://github.com/celaut-project/nodo">nodo</a></td><td>The Celaut node. It signs proofs off-chain and reads proofs on Ergo. It holds the descriptors of the contract.</td></tr>
+</table>
+
+</main>
+<footer>Reputation Systems. The source of this site is in <a href="https://github.com/reputation-systems/reputation-systems.github.io">reputation-systems.github.io</a>.</footer>
+</body>
+</html>
