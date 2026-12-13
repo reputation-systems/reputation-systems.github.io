@@ -15,7 +15,7 @@
 
 <h2>The proof token</h2>
 <p>A proof on Ergo is a token. Each box that holds the proof token as its first token is one opinion. The amount of the token in the box is the weight of the opinion.</p>
-<p>The contract is the descriptor <code>ergo-reputation-proof</code>. It is a descriptor of the class <code>reputation-protocol</code>. The class says what a protocol must give for a ledger:</p>
+<p>The contract is the descriptor <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/contracts/reputation/ergo-reputation-proof.descriptor"><code>ergo-reputation-proof</code></a>. It is a descriptor of the class <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/classes/reputation-protocol.descriptor"><code>reputation-protocol</code></a>. The class says what a protocol must give for a ledger:</p>
 <ul>
 <li>the id of the ledger;</li>
 <li>the layout of a proof in boxes;</li>
@@ -38,14 +38,14 @@
 
 <h2>Type and object</h2>
 <p>R4 is the digest of the formal. A reader maps R4 to a type with the formals that it knows. It does not use a box whose R4 it cannot map. A change to the formal gives another R4.</p>
-<p>R5 holds the object as the type defines it. A reader finds the boxes of an object by these bytes. For the types of a node, R5 is the identity public key of the node. For <code>plain-text</code>, R5 is the UTF-8 text.</p>
+<p>R5 holds the object as the type defines it. A reader finds the boxes of an object by these bytes. For the types of a node, R5 is the identity public key of the node. For <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/plain-text.descriptor"><code>plain-text</code></a>, R5 is the UTF-8 text.</p>
 <div class="note">R5 has no tag of type. Two objects of different types can have the same bytes. Always read R5 together with R4.</div>
 
 <h2>Modes of the content</h2>
 <p>R6 tells the mode of R9.</p>
 <ul>
 <li><strong>inline.</strong> R9 is the content. An empty content is always inline.</li>
-<li><strong>id.</strong> R9 is the digest of the content. The reader gets the bytes by their id from a source of files, for example a <code>file-source</code> opinion. It accepts them only if their digest is the id.</li>
+<li><strong>id.</strong> R9 is the digest of the content. The reader gets the bytes by their id from a source of files, for example a <a href="https://github.com/reputation-systems/source-application/blob/master/src/lib/descriptors/file-source.descriptor"><code>file-source</code></a> opinion. It accepts them only if their digest is the id.</li>
 </ul>
 <p>The publisher selects the mode for each box. A content that is too large for a box goes in mode id. If a reader cannot get the content, the object, the amount and the polarity still count.</p>
 
@@ -70,13 +70,13 @@
 
 <h2>Known limits</h2>
 <ul>
-<li>nodo knows four types on Ergo: <code>celaut-node</code>, <code>celaut-node-fault</code>, <code>celaut-node-locator</code> and <code>plain-text</code>. A box with another R4 is of an unknown type, and nodo skips it. The registry and the other applications know their own types.</li>
-<li>nodo writes no <code>celaut-node-fault</code> box on Ergo now. The content needs the mode id, and nodo cannot yet publish a file by its digest. The faults stay in the off-chain proof.</li>
+<li>nodo knows four types on Ergo: <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node.descriptor"><code>celaut-node</code></a>, <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node-fault.descriptor"><code>celaut-node-fault</code></a>, <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node-locator.descriptor"><code>celaut-node-locator</code></a> and <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/plain-text.descriptor"><code>plain-text</code></a>. A box with another R4 is of an unknown type, and nodo skips it. The registry and the other applications know their own types.</li>
+<li>nodo writes no <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node-fault.descriptor"><code>celaut-node-fault</code></a> box on Ergo now. The content needs the mode id, and nodo cannot yet publish a file by its digest. The faults stay in the off-chain proof.</li>
 <li>The web application encodes some objects in a way that can give two objects the same R5. The protocol says that R5 holds the bytes of the object, with no change. This is an open issue.</li>
 </ul>
 
 <h2>Other ledgers</h2>
-<p>The library has the name <code>sigma-reputation-system</code> because it is the library for Ergo, which uses Sigma protocols. The name leaves room for libraries on other ledgers. A protocol for Bitcoin or Ethereum is a new descriptor of the class <code>reputation-protocol</code>, with its own library. The opinion types do not change.</p>
+<p>The library has the name <code>sigma-reputation-system</code> because it is the library for Ergo, which uses Sigma protocols. The name leaves room for libraries on other ledgers. A protocol for Bitcoin or Ethereum is a new descriptor of the class <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/classes/reputation-protocol.descriptor"><code>reputation-protocol</code></a>, with its own library. The opinion types do not change.</p>
 
 </main>
 <footer>Reputation Systems. The source of this site is in <a href="https://github.com/reputation-systems/reputation-systems.github.io">reputation-systems.github.io</a>.</footer>

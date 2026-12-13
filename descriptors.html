@@ -11,7 +11,7 @@
 <main>
 
 <h1>Descriptors</h1>
-<p>A descriptor defines one thing. An opinion type is a descriptor. A ledger protocol, a resource and a schema are descriptors too. The contract, <code>celaut.proto</code>, defines mechanisms only. A new thing is a new descriptor, never a change to the contract.</p>
+<p>A descriptor defines one thing. An opinion type is a descriptor. A ledger protocol, a resource and a schema are descriptors too. The contract, <a href="https://github.com/celaut-project/nodo/blob/dev/contract/celaut.proto"><code>celaut.proto</code></a>, defines mechanisms only. A new thing is a new descriptor, never a change to the contract.</p>
 
 <h2>The three parts</h2>
 <p>A descriptor file has three parts, in this order.</p>
@@ -44,8 +44,8 @@
 <p>The key <code>class</code> holds the id of the class descriptor. The class says which keys the descriptor can have. The key <code>name</code> is a short name that is unique in its class. Without it, two descriptors with the same other keys are one formal.</p>
 <p>A formal that is about another descriptor names it by its id. It never uses a name. If the other formal changes, the first formal changes too.</p>
 
-<h2>The class opinion-type</h2>
-<p>An opinion type is a descriptor of the class <code>opinion-type</code>. The class gives these keys.</p>
+<h2>The class <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/classes/opinion-type.descriptor">opinion-type</a></h2>
+<p>An opinion type is a descriptor of the class <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/classes/opinion-type.descriptor"><code>opinion-type</code></a>. The class gives these keys.</p>
 <table>
 <tr><th>Key</th><th>Necessary?</th><th>Meaning</th></tr>
 <tr><td><code>name</code></td><td>yes</td><td>The short name of the type.</td></tr>
@@ -54,12 +54,12 @@
 <tr><td><code>content</code></td><td>no</td><td>The full form of the content. Without it, the content is empty.</td></tr>
 <tr><td><code>positive</code></td><td>no</td><td>The values of the polarity. Default: true is for, false is against.</td></tr>
 <tr><td><code>amount</code></td><td>no</td><td>The meaning of the amount. Default: the weight of the publisher.</td></tr>
-<tr><td><code>id</code></td><td>no</td><td>A concept that gives an id to each opinion of the type. Example: <code>opinion-id</code>.</td></tr>
+<tr><td><code>id</code></td><td>no</td><td>A <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/classes/concept.descriptor">concept</a> that gives an id to each opinion of the type. Example: <a href="https://github.com/reputation-systems/sigma-reputation-system/blob/master/src/lib/descriptors/opinion-id.descriptor"><code>opinion-id</code></a>.</td></tr>
 <tr><td><code>reader</code></td><td>no</td><td>What a reader refuses or does not use, and how it follows the object.</td></tr>
 </table>
 
 <h2>An example</h2>
-<p>This is the type <code>unavailable-source</code> of the source application. The values of <code>class</code> and some terms are shortened.</p>
+<p>This is the type <a href="https://github.com/reputation-systems/source-application/blob/master/src/lib/descriptors/unavailable-source.descriptor"><code>unavailable-source</code></a> of the source application. The values of <code>class</code> and some terms are shortened.</p>
 <pre><code>tags: unavailable-source, unavailable link, dead link
 
 An opinion that a URI does not give bytes now. The object is the URI,

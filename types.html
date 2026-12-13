@@ -16,55 +16,55 @@
 <h2>The types</h2>
 <table>
 <tr><th>Repository</th><th>Type</th><th>Object</th></tr>
-<tr><td rowspan="3">nodo</td><td><code>celaut-node</code>, <code>celaut-node-fault</code>, <code>celaut-node-locator</code></td><td>The identity public key of a node (<code>Signed.Body.signer</code>).</td></tr>
-<tr><td><code>descriptor-subset</code>, <code>descriptor-synonym</code></td><td>Descriptors, as the formal of each type gives.</td></tr>
-<tr><td><code>plain-text</code></td><td>The UTF-8 bytes of a text.</td></tr>
-<tr><td rowspan="3">forum-application</td><td><code>forum-discussion</code></td><td><code>Hash.type</code> then <code>Hash.value</code> of the thing that people talk about.</td></tr>
-<tr><td><code>forum-comment</code></td><td>The opinion id of a discussion comment or of another reply.</td></tr>
-<tr><td><code>forum-spam-flag</code></td><td>The opinion id of a comment or of a reply. Always positive. No content.</td></tr>
-<tr><td rowspan="3">source-application</td><td><code>file-source</code></td><td><code>Hash.type</code> then <code>Hash.value</code> of a file. The content is a JSON object with the link.</td></tr>
-<tr><td><code>unavailable-source</code></td><td>A URI, as UTF-8 text. Always negative.</td></tr>
-<tr><td><code>source-proof-opinion</code></td><td>A proof id. Trust in the sources of another proof.</td></tr>
-<tr><td rowspan="2">sigma-reputation-system</td><td><code>proof-by-token</code></td><td>A proof id. Trust of one proof in another proof.</td></tr>
-<tr><td><code>proof-description</code></td><td>The id of the proof that holds the opinion. The content is the text of the description.</td></tr>
-<tr><td rowspan="5">registry</td><td><code>objective</code></td><td>The digest of <code>content.formal</code>.</td></tr>
-<tr><td><code>objective-coverage</code>, <code>objective-benchmark</code></td><td>The object of an <code>objective</code>.</td></tr>
-<tr><td><code>benchmark-runner</code>, <code>benchmark-result</code></td><td>The opinion id of an <code>objective-benchmark</code>.</td></tr>
-<tr><td><code>service-data</code>, <code>service-metadata</code></td><td>The digest of a serialized <code>Service</code>.</td></tr>
-<tr><td><code>network-definition</code>, <code>dependency-trust-framework</code></td><td>The digest of <code>content.formal</code> of a network. The second type takes the object of the first.</td></tr>
+<tr><td rowspan="3">nodo</td><td><a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node.descriptor"><code>celaut-node</code></a>, <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node-fault.descriptor"><code>celaut-node-fault</code></a>, <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node-locator.descriptor"><code>celaut-node-locator</code></a></td><td>The identity public key of a node (<code>Signed.Body.signer</code>).</td></tr>
+<tr><td><a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/descriptor-subset.descriptor"><code>descriptor-subset</code></a>, <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/descriptor-synonym.descriptor"><code>descriptor-synonym</code></a></td><td>Descriptors, as the formal of each type gives.</td></tr>
+<tr><td><a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/plain-text.descriptor"><code>plain-text</code></a></td><td>The UTF-8 bytes of a text.</td></tr>
+<tr><td rowspan="3">forum-application</td><td><a href="https://github.com/reputation-systems/forum-application/blob/master/src/lib/descriptors/forum-discussion.descriptor"><code>forum-discussion</code></a></td><td><code>Hash.type</code> then <code>Hash.value</code> of the thing that people talk about.</td></tr>
+<tr><td><a href="https://github.com/reputation-systems/forum-application/blob/master/src/lib/descriptors/forum-comment.descriptor"><code>forum-comment</code></a></td><td>The opinion id of a discussion comment or of another reply.</td></tr>
+<tr><td><a href="https://github.com/reputation-systems/forum-application/blob/master/src/lib/descriptors/forum-spam-flag.descriptor"><code>forum-spam-flag</code></a></td><td>The opinion id of a comment or of a reply. Always positive. No content.</td></tr>
+<tr><td rowspan="3">source-application</td><td><a href="https://github.com/reputation-systems/source-application/blob/master/src/lib/descriptors/file-source.descriptor"><code>file-source</code></a></td><td><code>Hash.type</code> then <code>Hash.value</code> of a file. The content is a JSON object with the link.</td></tr>
+<tr><td><a href="https://github.com/reputation-systems/source-application/blob/master/src/lib/descriptors/unavailable-source.descriptor"><code>unavailable-source</code></a></td><td>A URI, as UTF-8 text. Always negative.</td></tr>
+<tr><td><a href="https://github.com/reputation-systems/source-application/blob/master/src/lib/descriptors/source-proof-opinion.descriptor"><code>source-proof-opinion</code></a></td><td>A proof id. Trust in the sources of another proof.</td></tr>
+<tr><td rowspan="2">sigma-reputation-system</td><td><a href="https://github.com/reputation-systems/sigma-reputation-system/blob/master/src/lib/descriptors/proof-by-token.descriptor"><code>proof-by-token</code></a></td><td>A proof id. Trust of one proof in another proof.</td></tr>
+<tr><td><a href="https://github.com/reputation-systems/sigma-reputation-system/blob/master/src/lib/descriptors/proof-description.descriptor"><code>proof-description</code></a></td><td>The id of the proof that holds the opinion. The content is the text of the description.</td></tr>
+<tr><td rowspan="5">registry</td><td><a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective.descriptor"><code>objective</code></a></td><td>The digest of <code>content.formal</code>.</td></tr>
+<tr><td><a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective-coverage.descriptor"><code>objective-coverage</code></a>, <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective-benchmark.descriptor"><code>objective-benchmark</code></a></td><td>The object of an <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective.descriptor"><code>objective</code></a>.</td></tr>
+<tr><td><a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/benchmark-runner.descriptor"><code>benchmark-runner</code></a>, <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/benchmark-result.descriptor"><code>benchmark-result</code></a></td><td>The opinion id of an <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective-benchmark.descriptor"><code>objective-benchmark</code></a>.</td></tr>
+<tr><td><a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/service-data.descriptor"><code>service-data</code></a>, <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/service-metadata.descriptor"><code>service-metadata</code></a></td><td>The digest of a serialized <code>Service</code>.</td></tr>
+<tr><td><a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/network-definition.descriptor"><code>network-definition</code></a>, <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/dependency-trust-framework.descriptor"><code>dependency-trust-framework</code></a></td><td>The digest of <code>content.formal</code> of a network. The second type takes the object of the first.</td></tr>
 </table>
 
 <h2>The three kinds of reference</h2>
 <h3>1. By digest</h3>
-<p>The object is the digest of bytes that are outside the opinion. <code>objective-coverage</code> and <code>objective-benchmark</code> do not define a new object. They take the object of an <code>objective</code>, with no change. So all the opinions about one objective share one object.</p>
+<p>The object is the digest of bytes that are outside the opinion. <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective-coverage.descriptor"><code>objective-coverage</code></a> and <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective-benchmark.descriptor"><code>objective-benchmark</code></a> do not define a new object. They take the object of an <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective.descriptor"><code>objective</code></a>, with no change. So all the opinions about one objective share one object.</p>
 
 <h3>2. By opinion id</h3>
 <p>The object is the id of another opinion. The type that refers lists the types that it accepts.</p>
-<pre><code>forum-discussion  &lt;-  forum-comment  &lt;-  forum-comment  ...      (replies make a tree)
+<pre><code><a href="https://github.com/reputation-systems/forum-application/blob/master/src/lib/descriptors/forum-discussion.descriptor">forum-discussion</a>  &lt;-  <a href="https://github.com/reputation-systems/forum-application/blob/master/src/lib/descriptors/forum-comment.descriptor">forum-comment</a>  &lt;-  <a href="https://github.com/reputation-systems/forum-application/blob/master/src/lib/descriptors/forum-comment.descriptor">forum-comment</a>  ...      (replies make a tree)
         ^                   ^
         |                   |
-        +----- forum-spam-flag (names a discussion comment or a reply)
+        +----- <a href="https://github.com/reputation-systems/forum-application/blob/master/src/lib/descriptors/forum-spam-flag.descriptor">forum-spam-flag</a> (names a discussion comment or a reply)
 
-objective-benchmark  &lt;-  benchmark-runner
-                     &lt;-  benchmark-result
+<a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective-benchmark.descriptor">objective-benchmark</a>  &lt;-  <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/benchmark-runner.descriptor">benchmark-runner</a>
+                     &lt;-  <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/benchmark-result.descriptor">benchmark-result</a>
 </code></pre>
-<p>These types give the id with the concept <code>opinion-id</code>. Their content starts with the object, so the id gives the object and the content together. Two comments with the same text on the same topic are one comment, and their amounts add.</p>
+<p>These types give the id with the <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/classes/concept.descriptor">concept</a> <a href="https://github.com/reputation-systems/sigma-reputation-system/blob/master/src/lib/descriptors/opinion-id.descriptor"><code>opinion-id</code></a>. Their content starts with the object, so the id gives the object and the content together. Two comments with the same text on the same topic are one comment, and their amounts add.</p>
 
 <h3>3. By proof id</h3>
-<p>The types <code>proof-by-token</code>, <code>proof-description</code> and <code>source-proof-opinion</code> use the concept <code>reputation-proof-id</code> as the full value of their line <code>object</code>. A reader that follows the proofs finds them by that line, not by the name of the type. The reader limits the number of levels that it follows, and it does not follow the id of its own proof.</p>
+<p>The types <a href="https://github.com/reputation-systems/sigma-reputation-system/blob/master/src/lib/descriptors/proof-by-token.descriptor"><code>proof-by-token</code></a>, <a href="https://github.com/reputation-systems/sigma-reputation-system/blob/master/src/lib/descriptors/proof-description.descriptor"><code>proof-description</code></a> and <a href="https://github.com/reputation-systems/source-application/blob/master/src/lib/descriptors/source-proof-opinion.descriptor"><code>source-proof-opinion</code></a> use the <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/classes/concept.descriptor">concept</a> <a href="https://github.com/reputation-systems/sigma-reputation-system/blob/master/src/lib/descriptors/reputation-proof-id.descriptor"><code>reputation-proof-id</code></a> as the full value of their line <code>object</code>. A reader that follows the proofs finds them by that line, not by the name of the type. The reader limits the number of levels that it follows, and it does not follow the id of its own proof.</p>
 
 <h2>References in the content</h2>
 <p>An opinion can also refer to things in its content.</p>
 <ul>
-<li><code>objective-coverage</code> and <code>benchmark-runner</code>: the content is the digest of a <code>Service</code>.</li>
-<li><code>benchmark-result</code>: the content has <code>service</code>, <code>benchmark</code> and, optional, <code>source</code>.</li>
-<li><code>objective</code>: <code>content.extends</code> is a list of the objects of other objectives. A cycle adds nothing.</li>
-<li><code>content.source</code> in <code>objective</code>, <code>objective-benchmark</code> and <code>benchmark-result</code>: the id of a file with more material.</li>
+<li><a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective-coverage.descriptor"><code>objective-coverage</code></a> and <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/benchmark-runner.descriptor"><code>benchmark-runner</code></a>: the content is the digest of a <code>Service</code>.</li>
+<li><a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/benchmark-result.descriptor"><code>benchmark-result</code></a>: the content has <code>service</code>, <code>benchmark</code> and, optional, <code>source</code>.</li>
+<li><a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective.descriptor"><code>objective</code></a>: <code>content.extends</code> is a list of the objects of other objectives. A cycle adds nothing.</li>
+<li><code>content.source</code> in <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective.descriptor"><code>objective</code></a>, <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/objective-benchmark.descriptor"><code>objective-benchmark</code></a> and <a href="https://github.com/celaut-project/registry/blob/main/descriptors/opinion_types/benchmark-result.descriptor"><code>benchmark-result</code></a>: the id of a file with more material.</li>
 </ul>
 
 <h2>How the applications work together</h2>
-<p>A <code>file-source</code> opinion tells a reader where to get a file by its digest. A box in the mode <code>id</code> holds only the digest of its content. The reader gets the bytes from a <code>file-source</code> opinion and accepts them only if their digest is the id.</p>
-<p>A <code>forum-discussion</code> opinion can use any hash as its object. The registry uses it to talk about an objective, a benchmark or a result.</p>
+<p>A <a href="https://github.com/reputation-systems/source-application/blob/master/src/lib/descriptors/file-source.descriptor"><code>file-source</code></a> opinion tells a reader where to get a file by its digest. A box in the mode <code>id</code> holds only the digest of its content. The reader gets the bytes from a <a href="https://github.com/reputation-systems/source-application/blob/master/src/lib/descriptors/file-source.descriptor"><code>file-source</code></a> opinion and accepts them only if their digest is the id.</p>
+<p>A <a href="https://github.com/reputation-systems/forum-application/blob/master/src/lib/descriptors/forum-discussion.descriptor"><code>forum-discussion</code></a> opinion can use any hash as its object. The registry uses it to talk about an objective, a benchmark or a result.</p>
 
 </main>
 <footer>Reputation Systems. The source of this site is in <a href="https://github.com/reputation-systems/reputation-systems.github.io">reputation-systems.github.io</a>.</footer>

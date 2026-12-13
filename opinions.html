@@ -14,7 +14,7 @@
 <p>This page describes the general model. Nothing here depends on a ledger.</p>
 
 <h2>The five parts of an opinion</h2>
-<p>An opinion is the message <code>ReputationOpinion</code> of <code>celaut.proto</code>. It has five parts.</p>
+<p>An opinion is the message <code>ReputationOpinion</code> of <a href="https://github.com/celaut-project/nodo/blob/dev/contract/celaut.proto"><code>celaut.proto</code></a>. It has five parts.</p>
 <table>
 <tr><th>Part</th><th>Form</th><th>Meaning</th></tr>
 <tr><td><code>type</code></td><td>a descriptor</td><td>The kind of thing that the opinion is about. The formal of the type gives the form of the other parts.</td></tr>
@@ -48,7 +48,7 @@
 <p>Each type can say what a reader refuses, and how it follows the object. This is the line <code>reader</code> of the formal.</p>
 
 <h2>The id of an opinion</h2>
-<p>An opinion has no id by default. A type gives its opinions an id with the line <code>id</code> of its formal. The value of the line is the concept <code>opinion-id</code>.</p>
+<p>An opinion has no id by default. A type gives its opinions an id with the line <code>id</code> of its formal. The value of the line is the <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/classes/concept.descriptor">concept</a> <a href="https://github.com/reputation-systems/sigma-reputation-system/blob/master/src/lib/descriptors/opinion-id.descriptor"><code>opinion-id</code></a>.</p>
 <ul>
 <li>The id is the blake2b-256 digest of the bytes of <code>content</code>. It has 32 bytes.</li>
 <li>The content of such a type holds the object. So one id gives one object with one content.</li>
@@ -62,7 +62,7 @@
 <ol>
 <li><strong>A digest.</strong> The object is the digest of bytes that are outside the opinion. Example: the digest of a file, or of a serialized service.</li>
 <li><strong>An opinion id.</strong> The object is the id of another opinion. This makes chains and trees. The type names the types of the opinions that it accepts.</li>
-<li><strong>A proof id.</strong> The object names a reputation proof. This is the concept <code>reputation-proof-id</code>.</li>
+<li><strong>A proof id.</strong> The object names a reputation proof. This is the <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/classes/concept.descriptor">concept</a> <a href="https://github.com/reputation-systems/sigma-reputation-system/blob/master/src/lib/descriptors/reputation-proof-id.descriptor"><code>reputation-proof-id</code></a>.</li>
 </ol>
 <p>The id of a proof depends on the protocol of the proof. For a signed proof it is the peer id. For a proof on Ergo it is the id of the proof token. An opinion names a proof of the same protocol as the proof that holds the opinion. So the bytes have one meaning.</p>
 <p>See <a href="types.html">Types</a> for the real types and their references.</p>
