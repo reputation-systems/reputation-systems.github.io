@@ -20,6 +20,7 @@
 <li>the id of the ledger;</li>
 <li>the layout of a proof in boxes;</li>
 <li>how a box marks its opinion type;</li>
+<li>how a box tells if it holds the object or its digest;</li>
 <li>how a box tells if it holds the content or its digest.</li>
 </ul>
 <p>The class gives no layout. Each ledger has its own descriptor with its own layout.</p>
@@ -28,8 +29,8 @@
 <table>
 <tr><th>Register</th><th>Form</th><th>Part of the opinion</th></tr>
 <tr><td><code>R4</code></td><td><code>Coll[Byte]</code>, 32 bytes</td><td><strong>type.</strong> The blake2b-256 digest of the formal of the type. The box holds no hash type.</td></tr>
-<tr><td><code>R5</code></td><td><code>Coll[Byte]</code></td><td><strong>object.</strong> The bytes of the object, as the type gives them, with no change.</td></tr>
-<tr><td><code>R6</code></td><td><code>(Boolean, Boolean)</code></td><td>The pair <code>(locked, id)</code>. <code>locked</code> is true for a locked box. <code>id</code> is true if R9 is the digest of the content.</td></tr>
+<tr><td><code>R5</code></td><td><code>Coll[Byte]</code></td><td><strong>object.</strong> The bytes of the object, as the type gives them (mode raw), or the blake2b-256 digest of these bytes (mode digest).</td></tr>
+<tr><td><code>R6</code></td><td><code>(Boolean, (Boolean, Boolean))</code></td><td>The value <code>(locked, (object_digest, content_digest))</code>. <code>locked</code> is true for a locked box. <code>object_digest</code> is true if R5 is the digest of the object. <code>content_digest</code> is true if R9 is the digest of the content.</td></tr>
 <tr><td><code>R7</code></td><td><code>Coll[Byte]</code></td><td>The owner of the proof: the <code>propositionBytes</code> (<code>0008cd</code> then the public key).</td></tr>
 <tr><td><code>R8</code></td><td><code>Boolean</code></td><td><strong>positive.</strong> True is for the object.</td></tr>
 <tr><td><code>R9</code></td><td><code>Coll[Byte]</code></td><td><strong>content.</strong> The content with no change (mode inline), or its digest (mode id).</td></tr>
@@ -38,8 +39,16 @@
 
 <h2>Type and object</h2>
 <p>R4 is the digest of the formal. A reader maps R4 to a type with the formals that it knows. It does not use a box whose R4 it cannot map. A change to the formal gives another R4.</p>
-<p>R5 holds the object as the type defines it. A reader finds the boxes of an object by these bytes. For the types of a node, R5 is the identity public key of the node. For <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/plain-text.descriptor"><code>plain-text</code></a>, R5 is the UTF-8 text.</p>
+<p>R5 holds the object as the type defines it, or its digest. In both modes, the <strong>object key</strong> is the blake2b-256 digest of the object. A reader finds the boxes of an object by its key: it asks the explorer for the object and for its digest, and it keeps a box only if the key of the box is the key of the object. For the types of a node, R5 is the identity public key of the node. For <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/plain-text.descriptor"><code>plain-text</code></a>, R5 is the UTF-8 text.</p>
 <div class="note">R5 has no tag of type. Two objects of different types can have the same bytes. Always read R5 together with R4.</div>
+
+<h2>Modes of the object</h2>
+<p>R6 tells the mode of R5.</p>
+<ul>
+<li><strong>raw.</strong> R5 is the object.</li>
+<li><strong>digest.</strong> R5 is the digest of the object, with 32 bytes. Use this mode when the object does not fit in a box, for example a public key of 2592 bytes.</li>
+</ul>
+<p>The publisher selects the mode for each box. The protocol has no size limit: the publisher decides, and the reader works with the key. The pointer to a proof and the reserve box are always in mode raw.</p>
 
 <h2>Modes of the content</h2>
 <p>R6 tells the mode of R9.</p>
@@ -50,11 +59,11 @@
 <p>The publisher selects the mode for each box. A content that is too large for a box goes in mode id. If a reader cannot get the content, the object, the amount and the polarity still count.</p>
 
 <h2>Locked boxes</h2>
-<p>The owner of a proof can spend its boxes. The first Boolean of R6 changes this. If a box is locked, the owner cannot unlock it, cannot change its mode and cannot change the polarity. The forum application locks its boxes, so an author cannot change a comment after publishing it. The source application does not lock its boxes, because the owner can make a source again with another link.</p>
+<p>The owner of a proof can spend its boxes. The first Boolean of R6 changes this. If a box is locked, the owner cannot unlock it, cannot change the mode of R5 or R9, and cannot change the polarity. The forum application locks its boxes, so an author cannot change a comment after publishing it. The source application does not lock its boxes, because the owner can make a source again with another link.</p>
 <p>Anyone can add ERG to a box of a proof. The box then has a new box id. This is why opinions refer to each other by the opinion id, and not by the box id.</p>
 
 <h2>The reserve box</h2>
-<p>If R5 is the id of the proof token itself, the box is a reserve box. Its token amount is the weight that the owner did not give to an opinion yet. The box is not the weight of an opinion. Its registers can hold an opinion of the proof about itself, for example its description.</p>
+<p>If R5 is the id of the proof token itself (mode raw), the box is a reserve box. Its token amount is the weight that the owner did not give to an opinion yet. The box is not the weight of an opinion. Its registers can hold an opinion of the proof about itself, for example its description.</p>
 
 <h2>The same type on and off the ledger</h2>
 <table>
@@ -72,7 +81,8 @@
 <ul>
 <li>nodo knows four types on Ergo: <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node.descriptor"><code>celaut-node</code></a>, <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node-fault.descriptor"><code>celaut-node-fault</code></a>, <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node-locator.descriptor"><code>celaut-node-locator</code></a> and <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/plain-text.descriptor"><code>plain-text</code></a>. A box with another R4 is of an unknown type, and nodo skips it. The registry and the other applications know their own types.</li>
 <li>nodo writes no <a href="https://github.com/celaut-project/nodo/blob/dev/contract/descriptors/opinion_types/celaut-node-fault.descriptor"><code>celaut-node-fault</code></a> box on Ergo now. The content needs the mode id, and nodo cannot yet publish a file by its digest. The faults stay in the off-chain proof.</li>
-<li>The web application encodes some objects in a way that can give two objects the same R5. The protocol says that R5 holds the bytes of the object, with no change. This is an open issue.</li>
+<li>The web application encodes some objects in a way that can give two objects the same R5. The protocol says that R5 holds the bytes of the object (or their digest), with no change. This is an open issue.</li>
+<li>The compiler of Sigma does not accept a tuple of three values. So R6 is a pair that holds a pair.</li>
 </ul>
 
 <h2>Other ledgers</h2>
